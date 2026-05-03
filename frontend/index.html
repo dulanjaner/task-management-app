@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="app">
+
+        <!-- SIMPLE LEFT TITLE -->
+        <section class="page-title-bar">
+            <p class="page-title-text">Advanced Task Management System</p>
+        </section>
+
+        <!-- MESSAGE BOX -->
+        <section id="messageBox" class="message hidden"></section>
+
+        <!-- LOGIN SECTION -->
+        <section id="loginSection" class="auth-layout">
+            <div class="card auth-card">
+                <div class="card-top-line"></div>
+
+                <h2>Login</h2>
+                <p class="muted">Use your username and password to access your dashboard.</p>
+
+                <form id="loginForm">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" placeholder="Enter username" required />
+
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter password" required />
+
+                    <button type="submit">Login</button>
+                </form>
+
+                <p class="switch-text">
+                    Do not have an account?
+                    <button class="link-button" type="button" id="goRegisterBtn">Create account</button>
+                </p>
+            </div>
+        </section>
+
+        <!-- REGISTER SECTION -->
+        <section id="registerSection" class="auth-layout hidden">
+            <div class="card auth-card">
+                <div class="card-top-line"></div>
+
+                <h2>Register</h2>
+                <p class="muted">Create a new account to start managing your tasks.</p>
+
+                <form id="registerForm">
+                    <label for="registerUsername">Username</label>
+                    <input type="text" id="registerUsername" placeholder="Choose username" required />
+
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Choose password" required />
+
+                    <button type="submit">Register</button>
+                </form>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <button class="link-button" type="button" id="goLoginBtn">Login here</button>
+                </p>
+            </div>
+        </section>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboardSection" class="hidden">
+
+            <!-- DASHBOARD HEADER -->
+            <section class="card dashboard-header">
+                <div>
+                    <p class="eyebrow">Dashboard</p>
+                    <h2 id="welcomeText">Welcome</h2>
+                    <p class="muted">Manage your personal task list securely.</p>
+                </div>
+
+                <button type="button" class="danger-button" id="logoutBtn">Logout</button>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <span id="totalCount">0</span>
+                    <p>Total Tasks</p>
+                </div>
+
+                <div class="stat-card">
+                    <span id="pendingCount">0</span>
+                    <p>Pending</p>
+                </div>
+
+                <div class="stat-card">
+                    <span id="completedCount">0</span>
+                    <p>Completed</p>
+                </div>
+
+                <div class="stat-card">
+                    <span id="highPriorityCount">0</span>
+                    <p>High Priority</p>
+                </div>
+            </section>
+
+            <!-- ADD / EDIT TASK FORM -->
+            <section class="card">
+                <h3 id="formTitle">Add New Task</h3>
+
+                <form id="taskForm" class="task-form">
+                    <input type="hidden" id="taskId" />
+
+                    <div class="form-group wide">
+                        <label for="taskInput">Task Title</label>
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="Example: Complete frontend assignment"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priorityInput">Priority</label>
+                        <select id="priorityInput">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dueDateInput">Due Date</label>
+                        <input type="date" id="dueDateInput" />
+                    </div>
+
+                    <div class="button-row">
+                        <button type="submit" id="saveTaskBtn">Add Task</button>
+                        <button type="button" class="secondary-button hidden" id="cancelEditBtn">
+                            Cancel Edit
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- TASK LIST -->
+            <section class="card">
+                <div class="toolbar">
+                    <div>
+                        <h3>Your Tasks</h3>
+                        <p class="muted">Search, filter, update, complete, or delete tasks.</p>
+                    </div>
+
+                    <button type="button" class="dark-button" id="refreshTasksBtn">Refresh</button>
+                </div>
+
+                <div class="filters">
+                    <input type="text" id="searchInput" placeholder="Search tasks..." />
+
+                    <select id="statusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="priorityFilter">
+                        <option value="All">All Priority</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Due Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="taskTableBody"></tbody>
+                    </table>
+                </div>
+
+                <p id="emptyTaskText" class="muted hidden">No tasks found.</p>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
