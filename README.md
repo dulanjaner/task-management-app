@@ -96,31 +96,25 @@ http://localhost/phpmyadmin
 ### Database SQL
 
 ```sql
-DROP DATABASE IF EXISTS task_app;
-
 CREATE DATABASE task_app;
-
 USE task_app;
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
-    token VARCHAR(128) NULL
+    token VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE tasks (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     task VARCHAR(255) NOT NULL,
-    priority ENUM('Low', 'Medium', 'High') NOT NULL DEFAULT 'Medium',
-    status ENUM('Pending', 'Completed') NOT NULL DEFAULT 'Pending',
-    due_date DATE NULL,
+    status VARCHAR(50) DEFAULT 'Pending',
+    priority VARCHAR(50) DEFAULT 'Medium',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_tasks_users
-    FOREIGN KEY (user_id) REFERENCES users(id)
-    ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 ```
 
