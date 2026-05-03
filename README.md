@@ -49,6 +49,7 @@ The backend handles user authentication, task management operations, and databas
 - XAMPP
 - phpMyAdmin
 - Visual Studio Code
+- Git
 - GitHub
 
 ---
@@ -77,6 +78,7 @@ task_app/
     ├── delete_task.php
     ├── logout.php
     └── database.sql
+```
 
 ---
 
